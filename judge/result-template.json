@@ -1,0 +1,23 @@
+{
+  "suite": "embedded-linux-v0.1",
+  "run_id": null,
+  "date": null,
+  "model_snapshot": null,
+  "model_alias_for_judges": null,
+  "model_config_or_archive": null,
+  "task_id": null,
+  "attempt": 1,
+  "track": null,
+  "question_bundle_sha256": null,
+  "status": null,
+  "messages_and_response_archive": null,
+  "replay_cards_in_order": [],
+  "build_or_tool_log": null,
+  "code_groups_passed": null,
+  "grader_one_anchors": [null, null, null, null],
+  "grader_two_anchors": [null, null, null, null],
+  "final_anchors": [null, null, null, null],
+  "anchor_evidence": [null, null, null, null],
+  "adjudication": null,
+  "elapsed_seconds": null
+}

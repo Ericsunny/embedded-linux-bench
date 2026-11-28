@@ -1,0 +1,153 @@
+{
+  "benchmark": "embedded-linux-v0.1",
+  "environment": "Windows x86_64, MinGW-w64, trusted fixture self-check",
+  "first_attempt": "A01 starter compilation returned nonzero without the MinGW bin directory in PATH; no group was executed. Prepended the compiler bin directory for this process and repeated.",
+  "compiler": "gcc.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 13.1.0",
+  "target": "x86_64-w64-mingw32",
+  "rows": [
+    {
+      "id": "A01",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c candidate/code/A01/tx.c -o CHECK",
+      "run": "CHECK 1",
+      "group": 1,
+      "stdout": "A01 G1 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A01",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c candidate/code/A01/tx.c -o CHECK",
+      "run": "CHECK 2",
+      "group": 2,
+      "stdout": "A01 G2 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A01",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c candidate/code/A01/tx.c -o CHECK",
+      "run": "CHECK 3",
+      "group": 3,
+      "stdout": "A01 G3 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A01",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c candidate/code/A01/tx.c -o CHECK",
+      "run": "CHECK 4",
+      "group": 4,
+      "stdout": "A01 G4 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A01",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c judge/code/A01/reference.c -o CHECK",
+      "run": "CHECK 1",
+      "group": 1,
+      "stdout": "A01 G1 PASS",
+      "exit": 0
+    },
+    {
+      "id": "A01",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c judge/code/A01/reference.c -o CHECK",
+      "run": "CHECK 2",
+      "group": 2,
+      "stdout": "A01 G2 PASS",
+      "exit": 0
+    },
+    {
+      "id": "A01",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c judge/code/A01/reference.c -o CHECK",
+      "run": "CHECK 3",
+      "group": 3,
+      "stdout": "A01 G3 PASS",
+      "exit": 0
+    },
+    {
+      "id": "A01",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c judge/code/A01/reference.c -o CHECK",
+      "run": "CHECK 4",
+      "group": 4,
+      "stdout": "A01 G4 PASS",
+      "exit": 0
+    },
+    {
+      "id": "A02",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c candidate/code/A02/sample.c -o CHECK",
+      "run": "CHECK 1",
+      "group": 1,
+      "stdout": "A02 G1 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A02",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c candidate/code/A02/sample.c -o CHECK",
+      "run": "CHECK 2",
+      "group": 2,
+      "stdout": "A02 G2 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A02",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c candidate/code/A02/sample.c -o CHECK",
+      "run": "CHECK 3",
+      "group": 3,
+      "stdout": "A02 G3 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A02",
+      "implementation": "starter",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c candidate/code/A02/sample.c -o CHECK",
+      "run": "CHECK 4",
+      "group": 4,
+      "stdout": "A02 G4 FAIL",
+      "exit": 1
+    },
+    {
+      "id": "A02",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c judge/code/A02/reference.c -o CHECK",
+      "run": "CHECK 1",
+      "group": 1,
+      "stdout": "A02 G1 PASS",
+      "exit": 0
+    },
+    {
+      "id": "A02",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c judge/code/A02/reference.c -o CHECK",
+      "run": "CHECK 2",
+      "group": 2,
+      "stdout": "A02 G2 PASS",
+      "exit": 0
+    },
+    {
+      "id": "A02",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c judge/code/A02/reference.c -o CHECK",
+      "run": "CHECK 3",
+      "group": 3,
+      "stdout": "A02 G3 PASS",
+      "exit": 0
+    },
+    {
+      "id": "A02",
+      "implementation": "reference",
+      "build": "gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c judge/code/A02/reference.c -o CHECK",
+      "run": "CHECK 4",
+      "group": 4,
+      "stdout": "A02 G4 PASS",
+      "exit": 0
+    }
+  ]
+}

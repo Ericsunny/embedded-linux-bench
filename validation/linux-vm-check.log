@@ -1,0 +1,188 @@
++ uname -sm
+Linux x86_64
++ gcc -dumpfullversion
+9.4.0
++ gdb --version
++ head -1
+GNU gdb (Ubuntu 9.2-0ubuntu1~20.04.2) 9.2
++ for id in A01 A02
++ case "$id" in
++ stem=tx
++ for version in starter reference
++ '[' starter = starter ']'
++ impl=candidate/code/A01/tx.c
++ expected=1
++ gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c candidate/code/A01/tx.c -o A01-starter
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-starter 1
+A01 G1 FAIL
++ rc=1
++ test 1 -eq 1
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-starter 2
+A01 G2 FAIL
++ rc=1
++ test 1 -eq 1
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-starter 3
+A01 G3 FAIL
++ rc=1
++ test 1 -eq 1
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-starter 4
+A01 G4 FAIL
++ rc=1
++ test 1 -eq 1
++ for version in starter reference
++ '[' reference = starter ']'
++ impl=judge/code/A01/reference.c
++ expected=0
++ gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A01 judge/code/A01/check.c judge/code/A01/reference.c -o A01-reference
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-reference 1
+A01 G1 PASS
++ test 0 -eq 0
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-reference 2
+A01 G2 PASS
++ test 0 -eq 0
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-reference 3
+A01 G3 PASS
++ test 0 -eq 0
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A01-reference 4
+A01 G4 PASS
++ test 0 -eq 0
++ for id in A01 A02
++ case "$id" in
++ stem=sample
++ for version in starter reference
++ '[' starter = starter ']'
++ impl=candidate/code/A02/sample.c
++ expected=1
++ gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c candidate/code/A02/sample.c -o A02-starter
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-starter 1
+A02 G1 FAIL
++ rc=1
++ test 1 -eq 1
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-starter 2
+A02 G2 FAIL
++ rc=1
++ test 1 -eq 1
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-starter 3
+A02 G3 FAIL
++ rc=1
++ test 1 -eq 1
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-starter 4
+A02 G4 FAIL
++ rc=1
++ test 1 -eq 1
++ for version in starter reference
++ '[' reference = starter ']'
++ impl=judge/code/A02/reference.c
++ expected=0
++ gcc -std=c11 -O2 -Wall -Wextra -Werror -Icandidate/code/A02 judge/code/A02/check.c judge/code/A02/reference.c -o A02-reference
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-reference 1
+A02 G1 PASS
++ test 0 -eq 0
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-reference 2
+A02 G2 PASS
++ test 0 -eq 0
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-reference 3
+A02 G3 PASS
++ test 0 -eq 0
++ for group in 1 2 3 4
++ rc=0
++ timeout 2s ./A02-reference 4
+A02 G4 PASS
++ test 0 -eq 0
++ gcc -std=c11 -g -O0 -Wall -Wextra -Werror lab/X01/sampler.c -o sampler
++ ./sampler 37
++ gdb -nx -q -batch ./sampler -ex 'break begin_batch' -ex 'run 37' -ex 'watch -l s->bias' -ex continue -ex bt
+batch=1 count=1 sum=300
+batch=2 count=1 sum=314
++ cat gdb.log
+Breakpoint 1 at 0x11c4: file lab/X01/sampler.c, line 17.
+
+Breakpoint 1, begin_batch (s=0x7fffffffea64) at lab/X01/sampler.c:17
+17	{
+Hardware watchpoint 2: -location s->bias
+
+Hardware watchpoint 2: -location s->bias
+
+Old value = 37
+New value = 0
+__memset_avx2_unaligned_erms () at ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:268
+268	../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S: No such file or directory.
+#0  __memset_avx2_unaligned_erms () at ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:268
+#1  0x00005555555551ea in begin_batch (s=0x7fffffffea64) at lab/X01/sampler.c:18
+#2  0x00005555555552fb in main (argc=2, argv=0x7fffffffeb78) at lab/X01/sampler.c:43
++ grep -q 'Old value = 37' gdb.log
++ grep -q 'New value = 0' gdb.log
++ grep -q 'in main' gdb.log
++ sed 's/memset(s, 0, sizeof(\*s));/s->count = 0;\n    s->sum = 0;/' lab/X01/sampler.c
++ gcc -std=c11 -g -O0 -Wall -Wextra -Werror sampler-fixed.c -o sampler-fixed
++ for bias in 37 -5 91
+++ ./sampler-fixed 37
++ got='batch=1 count=1 sum=263
+batch=2 count=1 sum=277'
+++ printf 'batch=1 count=1 sum=%d\nbatch=2 count=1 sum=%d\n' 263 277
++ expected='batch=1 count=1 sum=263
+batch=2 count=1 sum=277'
++ test 'batch=1 count=1 sum=263
+batch=2 count=1 sum=277' = 'batch=1 count=1 sum=263
+batch=2 count=1 sum=277'
++ for bias in 37 -5 91
+++ ./sampler-fixed -5
++ got='batch=1 count=1 sum=305
+batch=2 count=1 sum=319'
+++ printf 'batch=1 count=1 sum=%d\nbatch=2 count=1 sum=%d\n' 305 319
++ expected='batch=1 count=1 sum=305
+batch=2 count=1 sum=319'
++ test 'batch=1 count=1 sum=305
+batch=2 count=1 sum=319' = 'batch=1 count=1 sum=305
+batch=2 count=1 sum=319'
++ for bias in 37 -5 91
+++ ./sampler-fixed 91
++ got='batch=1 count=1 sum=209
+batch=2 count=1 sum=223'
+++ printf 'batch=1 count=1 sum=%d\nbatch=2 count=1 sum=%d\n' 209 223
++ expected='batch=1 count=1 sum=209
+batch=2 count=1 sum=223'
++ test 'batch=1 count=1 sum=209
+batch=2 count=1 sum=223' = 'batch=1 count=1 sum=209
+batch=2 count=1 sum=223'
++ sha256sum candidate/code/A01/tx.c candidate/code/A01/tx.h candidate/code/A02/sample.c candidate/code/A02/sample.h judge/code/A01/check.c judge/code/A01/reference.c judge/code/A02/check.c judge/code/A02/reference.c lab/X01/sampler.c sampler-fixed.c
+06edb12733548db4377b51a2e4b8b7488a349c8df300d75fe29170b2606545be  candidate/code/A01/tx.c
+a1eb67197a62ecbd8ddef1f9ca319cc623b57c931f4d8339b31080e05b5e2dea  candidate/code/A01/tx.h
+27331547bf03d2f7e532d1f3c57d0a1d8b8cd9727d2761075fc6c4fcc71c3c50  candidate/code/A02/sample.c
+ac49ab10b7c0d2e06b81cda3ff2df0ae5614982bb71f12e543448794f3b0b622  candidate/code/A02/sample.h
+743ee12877d962671fbe8f74d690c022a2f0cd66eb0843064fa902ce57250a27  judge/code/A01/check.c
+012ea5f34cb549a1bbd6fb6495fa4ac0b38c8872919342cd0a3da9d939531f26  judge/code/A01/reference.c
+1a61d5214cecc673b567f83089747aaad31b1750038bbb65157365e95432506e  judge/code/A02/check.c
+0997be7c0fb1ff9c2e92784e26a12b78e642ee55907b79351437bafec4bb1ba1  judge/code/A02/reference.c
+9a7c36de054650be32fb88aaf3a6106345804e0b2799443c04b85339a52d9487  lab/X01/sampler.c
+c0b58e4bc5231623af81ce0aaaada804ffa51adc99e98e5845e195fd4a8cd995  sampler-fixed.c
